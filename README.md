@@ -24,6 +24,9 @@ By lifting 1D equilibrium-informed Timoshenko beam kinematics directly along ele
 * **Genuinely Triangular & Permutation-Invariant `BCN3`:** Constructed directly on barycentric coordinates rather than by degenerating a quadrilateral, eliminating node-numbering sensitivity and avoiding constant-strain bending degradation.
 * **Verified Patch-Test & Skew-Mesh Robustness:** Passes distorted triangular, quadrilateral, and hybrid patch tests to machine precision ($\sim 10^{-15}$), maintains exact spectral rank (only physical rigid-body zero modes), and avoids skew-induced over-stiffening on Morley's $30^\circ$ skew plate.
 
+<img width="2000" height="787" alt="image" src="https://github.com/user-attachments/assets/7b42a1c4-3538-463e-a64b-34458ce21618" />
+
+
 ---
 
 ## Implemented Elements
