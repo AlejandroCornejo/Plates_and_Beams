@@ -2,17 +2,60 @@ import numpy as np
 import matplotlib.pyplot as plt
 import read_utils as read_utils
 
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Alejandro Cornejo, Riccardo Rossi, Ramon Codina
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+
+"""
+BCN3: 3-Node Beam-Interpolated Reissner-Mindlin Plate Finite Element.
+
+Repository / Archive: https://doi.org/10.5281/zenodo.XXXXXXX
+Affiliation:          CIMNE / Universitat Politècnica de Catalunya (UPC), Barcelona
+Authors:              Alejandro Cornejo, Riccardo Rossi, Ramon Codina
+License:              MIT
+"""
 
 class PlateElement3N:
     """
-    3-node triangular Reissner-Mindlin plate finite element built directly from
-    the 1D Kratos LinearTimoshenkoBeamElement2D2N shape functions (Alejandro Cornejo)
-    along all 3 element edges.
+        BCN3 (Beam-Interpolated  3-Node) triangular Reissner-Mindlin plate finite element.
 
-    Uses an explicit generalized strain-displacement matrix B (5x9) ordered as
-    [kappa_x, kappa_y, kappa_xy, gamma_xz, gamma_yz]^T and a 5x5 generalized
-    constitutive matrix genD mapping generalized strains to generalized stresses
-    [Mx, My, Mxy, Qxz, Qyz]^T, assembling K via B^T @ genD @ B.
+        Constructed directly by lifting the 1D equilibrium-informed Timoshenko beam shape
+        functions (from Kratos Multiphysics ``LinearTimoshenkoBeamElement2D2N``) along all
+        three element edges into the triangular interior via barycentric interpolation,
+        with covariant mapping of the constant edge-beam transverse shear strains.
+
+        Formulation Summary
+        -------------------
+        - DOFs (9 total): ``[w, theta_x, theta_y]`` per corner node.
+        - Kinematic fields: Explicit slenderness-adaptive cubic deflection ``N_w(xi, eta; Phi_k)``
+        and quadratically enriched rotations ``N_theta(xi, eta; Phi_k)``, ensuring strict C0
+        conformity across both BCN3-BCN3 and hybrid BCN3-BCN4 interfaces.
+        - Generalized strain-displacement operator ``B`` (5x9): Ordered as
+        ``[kappa_x, kappa_y, kappa_xy, gamma_xz, gamma_yz]^T``.
+        - Generalized constitutive matrix ``genD`` (5x5): Maps generalized strains to
+        work-conjugate generalized stresses ``[Mx, My, Mxy, Qxz, Qyz]^T``.
+        - Stiffness assembly: ``K = sum_ip (B^T @ genD @ B) * |detJ| * w_ip`` using uniform
+        symmetric Dunavant quadrature without reduced or selective integration.
+        - Properties: Locking-free across all thickness ratios (reduces to DKMT/DKT in the
+        thin limit), node-numbering invariant, passes distorted patch tests to machine
+        precision, and supports variationally consistent load and mass matrices.
     """
 
     def __init__(self, Id, young_modulus, poisson_ratio, shear_factor, thickness, nodes, **kwargs):
