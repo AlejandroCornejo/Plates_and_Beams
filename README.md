@@ -1,7 +1,7 @@
 # BCN Elements — Locking-Free Timoshenko Beams & Reissner–Mindlin Plates
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)]([https://doi.org/10.5281/zenodo.24922261](https://doi.org/10.5281/zenodo.24922261))
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24922261.svg)]([https://doi.org/10.5281/zenodo.24922261](https://doi.org/10.5281/zenodo.24922261))
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/)
 
 Open-source reference implementation of **equilibrium-informed, locking-free Timoshenko beam elements** and the **BCN (*Beam-Conforming Nodal*) Reissner–Mindlin plate element family (`BCN3`, `BCN4`)**, developed at **CIMNE / Universitat Politècnica de Catalunya (UPC), Barcelona**.
